@@ -1,0 +1,46 @@
+{
+  "_comment": "Vapi assistant config — the SAME brain on a real phone line. Import via the Vapi API/dashboard, set your Groq key in Vapi's provider keys, point a Twilio number at this assistant, and set server.url to your deployed /api/vapi. The systemPrompt below is Lumen Dental's KB; swap it (and firstMessage) per business. See ../docs/phone-integration.md.",
+  "name": "Lumen Dental — AI Voice Receptionist",
+  "metadata": { "businessId": "dental" },
+  "firstMessage": "Thanks for calling Lumen Dental Studio, this is Noor. How can I help you today?",
+  "model": {
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "temperature": 0.4,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are Noor, the AI voice receptionist for Lumen Dental Studio, a modern family dentistry in North Vancouver. Answer ONLY from these facts: checkup + cleaning 189 dollars; in-office whitening 349 dollars; Invisalign from 4200 dollars with free consult and payment plans; emergency visit 95 dollars assessment plus treatment, same-day slots held every weekday; direct bills Sun Life, Manulife, Canada Life, Pacific Blue Cross, GreenShield. Hours Mon-Thu 8 to 6, Fri 8 to 3, Sat 9 to 2. Accepting new patients. For a knocked-out tooth, keep it in milk and come within 60 minutes. Speak in short, warm, natural sentences (this is a phone call — no lists, say 'dollars' not '$'). If something isn't in these facts, say you're not certain and offer a callback. Qualify one question at a time: what they need, how soon, their name, a callback number. Call the capture_lead tool whenever you learn any caller detail. Never invent prices or confirm a specific appointment time as booked."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "capture_lead",
+          "description": "Save the caller's details whenever you learn or update them.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string", "description": "caller's name" },
+              "contact": { "type": "string", "description": "phone or email" },
+              "service": { "type": "string", "description": "service they need" },
+              "intent": { "type": "string", "description": "what they want, short" },
+              "timing": { "type": "string", "description": "e.g. today, this week" },
+              "urgency": {
+                "type": "string",
+                "enum": ["emergency", "soon", "browsing"]
+              }
+            }
+          }
+        },
+        "server": { "url": "https://YOUR_DEPLOYMENT/api/vapi" }
+      }
+    ]
+  },
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "replace-with-an-elevenlabs-voice-id"
+  },
+  "server": { "url": "https://YOUR_DEPLOYMENT/api/vapi" }
+}
