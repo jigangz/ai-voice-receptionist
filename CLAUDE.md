@@ -4,7 +4,7 @@ Voice version of ai-front-desk: a visitor speaks into the browser mic on a fake 
 
 ## Architecture
 - Next.js 16 App Router + Tailwind 4, zero extra runtime deps
-- `POST /api/voice` — multipart audio → Groq Whisper (`whisper-large-v3-turbo`) STT → Groq `llama-3.3-70b` (reply + lead extraction, same concierge prompt as ai-front-desk, voice-tuned) → JSON `{transcript, reply, lead, score, captured, done}`
+- `POST /api/voice` — multipart audio → Groq Whisper (`whisper-large-v3-turbo`) STT → Groq `gpt-oss-120b` (reply + lead extraction, same concierge prompt as ai-front-desk, voice-tuned) → JSON `{transcript, reply, lead, score, captured, done}`
 - TTS is **browser SpeechSynthesis** (client) — Groq PlayAI TTS was decommissioned 2026; production swaps ElevenLabs/Deepgram
 - `lib/businesses.ts` + `lib/lead.ts` ported from ai-front-desk (3 businesses, KB, lead merge/score) — the shared brain
 - `app/api/vapi/route.ts` + `vapi/assistant.json` + `docs/phone-integration.md` — phone-integration package (same lead logic on a real line via Vapi/Retell+Twilio), documented, not deployed

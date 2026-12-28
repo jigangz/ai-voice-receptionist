@@ -100,8 +100,8 @@ export default function Home() {
             Web voice now · a real phone line when you&apos;re ready
           </p>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
-            This demo runs entirely in the browser (mic → Groq Whisper → Llama
-            3.3 → browser speech), so it&apos;s free to try and always on. The
+            This demo runs entirely in the browser (mic → Groq Whisper →
+            GPT-OSS → browser speech), so it&apos;s free to try and always on. The
             exact same brain — your knowledge base and lead logic — drops onto a
             real phone number via{" "}
             <span className="text-ink">Vapi or Retell + Twilio</span>: the repo
@@ -181,7 +181,7 @@ export default function Home() {
             .
           </p>
           <p className="mt-3 font-mono text-[10px] leading-relaxed text-ink-faint">
-            Next.js · Groq Whisper (STT) + Llama 3.3 70B · browser SpeechSynthesis
+            Next.js · Groq Whisper (STT) + GPT-OSS 120B · browser SpeechSynthesis
             (TTS) · the 3 businesses are fictional · stats: Numa missed-call
             study, BIA/Kelsey small-business call research. Production voice swaps
             in ElevenLabs / Deepgram and goes on-phone via Vapi / Retell.

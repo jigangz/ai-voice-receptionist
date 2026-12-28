@@ -4,14 +4,14 @@
 
 > Your phone rings. Nobody's free to answer. This one always is.
 
-![stack: Next.js · Groq Whisper + Llama 3.3 · Web Speech](https://img.shields.io/badge/stack-Next.js%20%C2%B7%20Groq%20Whisper%20%2B%20Llama%203.3%20%C2%B7%20Web%20Speech-22d3ee)
+![stack: Next.js · Groq Whisper + GPT-OSS · Web Speech](https://img.shields.io/badge/stack-Next.js%20%C2%B7%20Groq%20Whisper%20%2B%20GPT--OSS%20%C2%B7%20Web%20Speech-22d3ee)
 
 ## What it does
 
 | | |
 |---|---|
 | 🎤 **Listens** | Browser mic (`MediaRecorder`) → **Groq Whisper** (`whisper-large-v3-turbo`) transcribes the turn. |
-| 🗣️ **Answers out loud** | **Groq Llama 3.3** replies in a short, spoken style — grounded in the business's info and *only* that — then the browser speaks it (`SpeechSynthesis`). |
+| 🗣️ **Answers out loud** | **GPT-OSS 120B on Groq** replies in a short, spoken style — grounded in the business's info and *only* that — then the browser speaks it (`SpeechSynthesis`). |
 | 🤚 **Honest** | Off-script questions become "let me have the team confirm" + a request for a callback number. Never invents a price or books a slot it can't see. |
 | 🎯 **Qualifies → lead** | Name, callback number, service, timing, urgency — scored **hot / warm / cold**, lit up live in the owner console, deliverable to email / Slack / SMS / CRM. |
 
@@ -37,7 +37,7 @@ The live demo is **100% browser + Groq** (zero-cost, always-on, nothing to host 
 mic (MediaRecorder, webm)
    → POST /api/voice
         ├─ Groq Whisper  → transcript
-        ├─ Groq Llama 3.3 (business KB + lead playbook) → { reply, lead, score, captured }
+        ├─ GPT-OSS 120B on Groq (business KB + lead playbook) → { reply, lead, score, captured }
         └─ JSON back
    → browser renders bubbles + lead console + speaks the reply (SpeechSynthesis)
 ```

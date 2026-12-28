@@ -1,6 +1,6 @@
 # Putting this on a real phone line
 
-The web demo runs in the browser (mic → Groq Whisper → Llama 3.3 → browser speech). The **same brain** — the business KB in `lib/businesses.ts` and the lead logic in `lib/lead.ts` — goes onto a real phone number with Vapi (or Retell) + Twilio. This is the wiring; it is **not deployed** (a phone number + voice platform is ongoing cost).
+The web demo runs in the browser (mic → Groq Whisper → GPT-OSS → browser speech). The **same brain** — the business KB in `lib/businesses.ts` and the lead logic in `lib/lead.ts` — goes onto a real phone number with Vapi (or Retell) + Twilio. This is the wiring; it is **not deployed** (a phone number + voice platform is ongoing cost).
 
 ## How it fits together
 
@@ -9,7 +9,7 @@ caller dials Twilio number
       │
       ▼
   Vapi assistant  ── speech-to-text + TTS + turn-taking (managed)
-      │   model = Groq Llama 3.3, systemPrompt = business KB
+      │   model = GPT-OSS 120B on Groq, systemPrompt = business KB
       │   tool: capture_lead
       ▼
   POST  /api/vapi   ← this repo's webhook (app/api/vapi/route.ts)

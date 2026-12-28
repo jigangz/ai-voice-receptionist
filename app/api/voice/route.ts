@@ -9,7 +9,7 @@ export const maxDuration = 60;
 
 const GROQ_CHAT = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_STT = "https://api.groq.com/openai/v1/audio/transcriptions";
-const CHAT_MODEL = "llama-3.3-70b-versatile";
+const CHAT_MODEL = "openai/gpt-oss-120b";
 const STT_MODEL = "whisper-large-v3-turbo";
 const MAX_TURNS = 24;
 const MAX_AUDIO_BYTES = 8 * 1024 * 1024; // 8 MB
@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // 2) Reply + lead extraction (Groq Llama 3.3, same brain as ai-front-desk)
+  // 2) Reply + lead extraction (GPT-OSS 120B on Groq, same brain as ai-front-desk)
   const history: ChatMessage[] = [
     ...prevHistory,
     { role: "user", content: transcript.slice(0, 600) },
@@ -186,7 +186,8 @@ export async function POST(req: NextRequest) {
   const payload = JSON.stringify({
     model: CHAT_MODEL,
     temperature: 0.4,
-    max_tokens: 500,
+    max_tokens: 1300, // the reasoning counts too
+    reasoning_effort: "low",
     response_format: { type: "json_object" },
     messages: [
       { role: "system", content: systemPrompt(biz.id) },
