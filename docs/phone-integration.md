@@ -35,7 +35,7 @@ The web demo and the phone path share `lib/businesses` + `lib/lead`, so the rece
 
 ## Cost note
 
-Vapi (or Retell) + a Twilio number is **ongoing $$** — number rental plus per-minute STT/LLM/TTS. That's deliberately why the live demo stays in the browser (free, always-on). Turn this on when a paying client wants a real line.
+Vapi (or Retell) + a Twilio number is **ongoing $$** — number rental plus per-minute STT/LLM/TTS. That's deliberately why the demo stays in the browser (free to run). Turn this on when a paying client wants a real line.
 
 ## Swapping platforms
 

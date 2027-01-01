@@ -1,6 +1,6 @@
 # AI Voice Receptionist 🎙️
 
-**Live demo:** tap the mic on a (fictional) business website and just *talk* — the AI receptionist hears you, answers out loud from the business's own info, and assembles a qualified lead in the owner's panel on the other half of the screen. The **voice sibling** of [AI Front Desk](https://github.com/jigangz/ai-front-desk) (same brain, text chat).
+**The demo:** tap the mic on a (fictional) business website and just *talk* — the AI receptionist hears you, answers out loud from the business's own info, and assembles a qualified lead in the owner's panel on the other half of the screen. The **voice sibling** of [AI Front Desk](https://github.com/jigangz/ai-front-desk) (same brain, text chat). There is no hosted copy: you run it on your own computer.
 
 > Your phone rings. Nobody's free to answer. This one always is.
 
@@ -23,7 +23,7 @@ Clients don't buy the chat — they buy **what lands in their inbox**. So the pa
 
 ## Web voice now · real phone when you're ready
 
-The live demo is **100% browser + Groq** (zero-cost, always-on, nothing to host but a Next.js app). The exact same brain — `lib/businesses` (KB) + `lib/lead` (lead logic) — drops onto a **real phone number** via Vapi/Retell + Twilio. This repo ships the bridge:
+The demo is **100% browser + Groq** (zero-cost, nothing to run but a Next.js app). The exact same brain — `lib/businesses` (KB) + `lib/lead` (lead logic) — drops onto a **real phone number** via Vapi/Retell + Twilio. This repo ships the bridge:
 
 - `vapi/assistant.json` — a Vapi assistant whose system prompt is the business KB, with a `capture_lead` tool.
 - `app/api/vapi/route.ts` — the webhook handler (runs the **same** `mergeLead`/`score` logic), a shape-verified skeleton.
@@ -67,4 +67,4 @@ Verified end-to-end: a spoken "I cracked a tooth this morning… my name is Sara
 
 ---
 
-Built by [Harry Zhou](https://github.com/jigangz) — full-stack & ML engineer, Vancouver. Same brain as a text front desk: [AI Front Desk](https://github.com/jigangz/ai-front-desk). More live demos: [Ask Your Docs](https://github.com/jigangz/ask-your-docs) · [Inbox Autopilot](https://github.com/jigangz/inbox-autopilot) · [URL → Spreadsheet](https://github.com/jigangz/url-to-spreadsheet).
+Built by [Harry Zhou](https://github.com/jigangz) — full-stack & ML engineer, Vancouver. Same brain as a text front desk: [AI Front Desk](https://github.com/jigangz/ai-front-desk). More demos: [Ask Your Docs](https://github.com/jigangz/ask-your-docs) · [Inbox Autopilot](https://github.com/jigangz/inbox-autopilot) · [URL → Spreadsheet](https://github.com/jigangz/url-to-spreadsheet).
